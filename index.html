@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+    <html lang="en" class="scroll-smooth">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICTE Idea Lab — Sri Eshwar College Innovation Hub</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+        theme: {
+            extend: {
+            colors: {
+                sblue: { DEFAULT: '#003E7E', light: '#0056B3', dark: '#002855', pale: '#E8F0FB', mid: '#C5D9F2' },
+                syellow: { DEFAULT: '#FFC72C', light: '#FFD966', dark: '#E6A800', pale: '#FFF8E1' },
+            },
+            fontFamily: { inter: ['Inter','sans-serif'], display: ['Playfair Display','serif'] },
+            animation: { 'fade-up': 'fadeUp 0.6s ease forwards', 'pulse-slow': 'pulse 3s ease-in-out infinite' },
+            keyframes: { fadeUp: { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } },
+            }
+        }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #002855 0%, #003E7E 50%, #0056B3 100%); }
+        .stat-card:hover { transform: translateY(-6px); }
+        .feature-card:hover { transform: translateY(-5px); }
+        .benefit-card:hover .benefit-icon { transform: scale(1.15) rotate(5deg); }
+        .step-line::after { content: ''; position: absolute; top: 50%; right: -50%; width: 100%; height: 2px; background: linear-gradient(90deg, #003E7E, #FFC72C); z-index: 0; }
+        @media (max-width: 767px) { .step-line::after { display: none; } }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #FFC72C; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer.open { max-height: 300px; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-icon.rotated { transform: rotate(45deg); }
+        .gradient-border { background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #003E7E, #FFC72C) border-box; border: 2px solid transparent; }
+        .usecase-card:hover { background: linear-gradient(135deg, #003E7E, #0056B3); }
+        .usecase-card:hover * { color: white !important; }
+        .usecase-card:hover .uc-icon { background: rgba(255,255,255,0.15) !important; }
+        .scrolled { box-shadow: 0 2px 20px rgba(0,62,126,0.15); }
+        .testimonial-card { background: linear-gradient(135deg, #f0f6ff 0%, #fff 100%); }
+        .floating-badge { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        html { scroll-behavior: smooth; }
+        .section-eyebrow { letter-spacing: 0.15em; }
+    </style>
+    </head>
+    <body class="bg-white text-gray-800 antialiased">
+
+    <!-- ============================================================ NAVBAR ============================================================ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300" aria-label="Main Navigation">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl bg-sblue flex items-center justify-center shadow-md group-hover:bg-sblue-light transition-colors">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div>
+            <div class="text-sblue font-bold text-sm lg:text-base leading-tight">AICTE Idea Lab</div>
+            <div class="text-gray-500 text-xs leading-tight hidden sm:block">Sri Eshwar College of Engineering</div>
+            </div>
+        </a>
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+            <a href="#about" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">About</a>
+            <a href="#stats" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Impact</a>
+            <a href="#features" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Features</a>
+            <a href="#benefits" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Benefits</a>
+            <a href="#process" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Process</a>
+            <a href="#usecases" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Use Cases</a>
+            <a href="#testimonials" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">Stories</a>
+            <a href="#faq" class="nav-link text-gray-600 hover:text-sblue font-medium text-sm transition-colors">FAQ</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-3">
+            <a href="#contact" class="bg-sblue text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-sblue-light transition-colors shadow-md hover:shadow-lg">Apply Now</a>
+        </div>
+        <!-- Mobile hamburger -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" aria-label="Toggle Menu">
+            <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 py-4 space-y-1">
+        <a href="#about" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">About</a>
+        <a href="#stats" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Impact</a>
+        <a href="#features" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Features</a>
+        <a href="#benefits" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Benefits</a>
+        <a href="#process" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Process</a>
+        <a href="#usecases" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Use Cases</a>
+        <a href="#testimonials" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">Stories</a>
+        <a href="#faq" class="mobile-link block px-4 py-2.5 text-gray-700 hover:bg-sblue-pale hover:text-sblue rounded-lg font-medium transition-colors">FAQ</a>
+        <div class="px-4 pt-2">
+            <a href="#contact" class="block text-center bg-sblue text-white px-4 py-3 rounded-lg font-semibold text-sm hover:bg-sblue-light transition-colors">Apply Now</a>
+        </div>
+        </div>
+    </div>
+    </nav>
+
+    <!-- ============================================================ HERO SECTION ============================================================ -->
+    <section id="hero" class="hero-bg min-h-screen pt-16 lg:pt-20 flex items-center relative overflow-hidden">
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-20 right-10 w-72 h-72 bg-syellow/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-sblue-light/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/3 rounded-full blur-3xl"></div>
+        <!-- Grid pattern -->
+        <svg class="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+    </div>
+
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left: Text Content -->
+        <div class="text-white">
+            <div class="inline-flex items-center gap-2 bg-syellow/20 border border-syellow/40 text-syellow px-4 py-2 rounded-full text-xs font-semibold mb-6 section-eyebrow">
+            <span class="w-2 h-2 bg-syellow rounded-full pulse-slow inline-block"></span>
+            AICTE RECOGNIZED INNOVATION CENTER
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6">
+            AICTE<br/><span class="text-syellow">Idea Lab</span>
+            </h1>
+            <p class="text-xl lg:text-2xl text-blue-200 font-medium mb-3">Sri Eshwar College of Engineering</p>
+            <p class="text-blue-100/80 text-base lg:text-lg leading-relaxed mb-8 max-w-lg">
+            A state-of-the-art innovation and entrepreneurship hub where students transform bold ideas into real-world solutions — backed by mentorship, cutting-edge tools, and industry partnerships.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <a href="#about" class="bg-syellow text-sblue-dark px-8 py-4 rounded-xl font-bold text-base hover:bg-syellow-light transition-all shadow-lg hover:shadow-syellow/30 hover:-translate-y-0.5 text-center">
+                Explore the Lab
+            </a>
+            <a href="#process" class="border-2 border-white/40 text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-white/10 transition-all text-center">
+                How It Works
+            </a>
+            </div>
+            <!-- Quick stats row -->
+            <div class="flex flex-wrap gap-6">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-syellow">500+</div>
+                <div class="text-blue-200 text-xs mt-0.5">Students Enrolled</div>
+            </div>
+            <div class="w-px bg-white/20 self-stretch"></div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-syellow">120+</div>
+                <div class="text-blue-200 text-xs mt-0.5">Projects Launched</div>
+            </div>
+            <div class="w-px bg-white/20 self-stretch"></div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-syellow">40+</div>
+                <div class="text-blue-200 text-xs mt-0.5">Industry Partners</div>
+            </div>
+            </div>
+        </div>
+        <!-- Right: Visual Cards -->
+        <div class="relative hidden lg:block">
+            <div class="relative w-full h-[480px]">
+            <!-- Main card -->
+            <div class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 p-8 flex flex-col justify-between shadow-2xl">
+                <div class="flex items-center justify-between mb-6">
+                <span class="text-white font-semibold text-lg">Innovation Hub</span>
+                <span class="bg-green-400/20 text-green-300 text-xs font-semibold px-3 py-1 rounded-full">● LIVE</span>
+                </div>
+                <!-- Mini cards grid -->
+                <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/10 rounded-2xl p-4 hover:bg-white/15 transition-colors cursor-default">
+                    <div class="w-10 h-10 bg-syellow/20 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <p class="text-white font-semibold text-sm">Design Thinking</p>
+                    <p class="text-blue-200 text-xs mt-1">Problem-solving workshops</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 hover:bg-white/15 transition-colors cursor-default">
+                    <div class="w-10 h-10 bg-syellow/20 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <p class="text-white font-semibold text-sm">Prototyping Lab</p>
+                    <p class="text-blue-200 text-xs mt-1">3D printing & fabrication</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 hover:bg-white/15 transition-colors cursor-default">
+                    <div class="w-10 h-10 bg-syellow/20 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <p class="text-white font-semibold text-sm">Mentorship Network</p>
+                    <p class="text-blue-200 text-xs mt-1">Industry experts & alumni</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 hover:bg-white/15 transition-colors cursor-default">
+                    <div class="w-10 h-10 bg-syellow/20 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <p class="text-white font-semibold text-sm">Startup Funding</p>
+                    <p class="text-blue-200 text-xs mt-1">Grants & seed support</p>
+                </div>
+                </div>
+                <!-- Bottom bar -->
+                <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <span class="text-blue-200 text-sm">Next cohort starts</span>
+                <span class="text-syellow font-bold text-sm">July 2025</span>
+                </div>
+            </div>
+            <!-- Floating badges -->
+            <div class="absolute -top-4 -right-4 bg-syellow text-sblue-dark px-4 py-2 rounded-2xl font-bold text-sm shadow-xl floating-badge">
+                🏆 AICTE Recognized
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white text-sblue px-4 py-2 rounded-2xl font-bold text-sm shadow-xl" style="animation:float 3.5s ease-in-out infinite">
+                🚀 500+ Innovators
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <!-- Wave bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12 lg:h-16"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="white"/></svg>
+    </div>
+    </section>
+
+    <!-- ============================================================ ABOUT SECTION ============================================================ -->
+    <section id="about" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Left: Visual -->
+        <div class="relative order-2 lg:order-1">
+            <div class="relative">
+            <!-- Background shape -->
+            <div class="absolute -top-6 -left-6 w-full h-full bg-sblue-pale rounded-3xl"></div>
+            <div class="relative bg-gradient-to-br from-sblue to-sblue-light rounded-3xl p-8 lg:p-10 text-white shadow-2xl">
+                <p class="text-blue-200 text-sm font-medium mb-4">OUR MISSION</p>
+                <blockquote class="text-xl lg:text-2xl font-semibold leading-relaxed mb-6">
+                "To foster a culture of innovation where every student becomes a problem-solver, creator, and entrepreneur."
+                </blockquote>
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-syellow rounded-full flex items-center justify-center font-bold text-sblue text-lg shadow-lg">SE</div>
+                <div>
+                    <p class="font-semibold">SECE Leadership</p>
+                    <p class="text-blue-200 text-sm">Sri Eshwar College of Engineering</p>
+                </div>
+                </div>
+                <!-- Decorative dots -->
+                <div class="absolute top-6 right-6 grid grid-cols-3 gap-1.5 opacity-30">
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div><div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                </div>
+            </div>
+            </div>
+            <!-- Extra info cards -->
+            <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-sblue-pale rounded-2xl p-5 border border-sblue-mid">
+                <div class="text-2xl font-bold text-sblue mb-1">AICTE</div>
+                <div class="text-gray-600 text-sm">Officially Recognized Idea Lab</div>
+            </div>
+            <div class="bg-syellow-pale rounded-2xl p-5 border border-syellow/30">
+                <div class="text-2xl font-bold text-sblue mb-1">Est. 2021</div>
+                <div class="text-gray-600 text-sm">Years of Innovation Excellence</div>
+            </div>
+            </div>
+        </div>
+        <!-- Right: Text -->
+        <div class="order-1 lg:order-2">
+            <div class="inline-block bg-sblue-pale text-sblue text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">ABOUT THE IDEA LAB</div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue leading-tight mb-6">
+            Where Ideas<br/>Take <span class="text-syellow-dark">Flight</span>
+            </h2>
+            <p class="text-gray-600 text-lg leading-relaxed mb-6">
+            The AICTE Idea Lab at Sri Eshwar College of Engineering is a premier innovation ecosystem designed to bridge the gap between academic learning and real-world application. It provides students with the tools, mentorship, and collaborative environment needed to turn their ideas into impactful ventures.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-8">
+            Equipped with cutting-edge technology infrastructure, design thinking studios, and a vibrant community of innovators, our Idea Lab empowers students across all disciplines to develop entrepreneurial mindsets and launch startups that solve genuine societal challenges.
+            </p>
+            <div class="space-y-4">
+            <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-syellow rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-sblue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                <p class="font-semibold text-gray-800">Interdisciplinary Innovation</p>
+                <p class="text-gray-500 text-sm mt-0.5">Students from all engineering disciplines collaborate to build diverse, holistic solutions.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-syellow rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-sblue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                <p class="font-semibold text-gray-800">Industry-Aligned Curriculum</p>
+                <p class="text-gray-500 text-sm mt-0.5">Programs co-designed with industry partners to ensure market relevance.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-syellow rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-sblue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                <p class="font-semibold text-gray-800">End-to-End Startup Support</p>
+                <p class="text-gray-500 text-sm mt-0.5">From ideation to launch, we support every stage of your entrepreneurial journey.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ STATS SECTION ============================================================ -->
+    <section id="stats" class="py-20 lg:py-24" style="background: linear-gradient(135deg, #F0F6FF 0%, #FFF8E1 100%)">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+        <div class="inline-block bg-sblue text-white text-xs font-bold px-4 py-2 rounded-full mb-4 section-eyebrow">OUR IMPACT IN NUMBERS</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue">Measuring Innovation</h2>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <!-- Stat 1 -->
+        <div class="stat-card bg-white rounded-3xl p-6 lg:p-8 text-center shadow-md hover:shadow-xl transition-all duration-300 cursor-default border border-sblue-mid/30">
+            <div class="w-16 h-16 bg-sblue rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="text-4xl lg:text-5xl font-black text-sblue mb-2">500<span class="text-syellow-dark">+</span></div>
+            <div class="text-gray-600 font-medium text-sm lg:text-base">Students Enrolled</div>
+            <div class="text-gray-400 text-xs mt-1">Active innovators this year</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="stat-card bg-sblue rounded-3xl p-6 lg:p-8 text-center shadow-md hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <div class="text-4xl lg:text-5xl font-black text-white mb-2">120<span class="text-syellow">+</span></div>
+            <div class="text-blue-100 font-medium text-sm lg:text-base">Projects Launched</div>
+            <div class="text-blue-200/70 text-xs mt-1">Across all innovation tracks</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="stat-card bg-white rounded-3xl p-6 lg:p-8 text-center shadow-md hover:shadow-xl transition-all duration-300 cursor-default border border-sblue-mid/30">
+            <div class="w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="text-4xl lg:text-5xl font-black text-sblue mb-2">40<span class="text-syellow-dark">+</span></div>
+            <div class="text-gray-600 font-medium text-sm lg:text-base">Industry Partners</div>
+            <div class="text-gray-400 text-xs mt-1">Corporates & startups</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="stat-card bg-syellow rounded-3xl p-6 lg:p-8 text-center shadow-md hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-16 h-16 bg-sblue rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <div class="text-4xl lg:text-5xl font-black text-sblue mb-2">25<span class="text-sblue-dark">+</span></div>
+            <div class="text-sblue-dark font-medium text-sm lg:text-base">Patents Filed</div>
+            <div class="text-sblue/60 text-xs mt-1">Intellectual property secured</div>
+        </div>
+        </div>
+        <!-- Additional stats row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl font-black text-sblue">₹2Cr+</div>
+            <div class="text-gray-500 text-xs mt-1">Funding Raised by Alumni</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl font-black text-sblue">30+</div>
+            <div class="text-gray-500 text-xs mt-1">Startups Incubated</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl font-black text-sblue">50+</div>
+            <div class="text-gray-500 text-xs mt-1">Expert Mentors</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">
+            <div class="text-2xl font-black text-sblue">15+</div>
+            <div class="text-gray-500 text-xs mt-1">National Awards Won</div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ FEATURES SECTION ============================================================ -->
+    <section id="features" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+        <div class="inline-block bg-syellow text-sblue-dark text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">WHAT WE OFFER</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue mb-4">World-Class Innovation<br/>Infrastructure</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base lg:text-lg">Every facility, tool, and program has been curated to provide students with a comprehensive innovation ecosystem.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Feature Card 1 -->
+        <div class="feature-card group bg-gradient-to-br from-sblue-pale to-white rounded-3xl p-7 border border-sblue-mid/40 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-sblue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-sblue-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">Prototyping & Fabrication</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">State-of-the-art fabrication lab equipped with 3D printers, laser cutters, CNC machines, and electronics workstations for rapid prototyping.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">3D Printing</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">Laser Cutting</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">CNC Machining</span>
+            </div>
+        </div>
+        <!-- Feature Card 2 -->
+        <div class="feature-card group bg-gradient-to-br from-syellow-pale to-white rounded-3xl p-7 border border-syellow/30 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-syellow rounded-2xl flex items-center justify-center mb-6 group-hover:bg-syellow-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">Design Thinking Studio</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">Dedicated creative space with whiteboards, collaborative furniture, and facilitated design sprints to solve complex real-world problems.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Design Sprint</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Empathy Map</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">MVP Canvas</span>
+            </div>
+        </div>
+        <!-- Feature Card 3 -->
+        <div class="feature-card group bg-gradient-to-br from-sblue-pale to-white rounded-3xl p-7 border border-sblue-mid/40 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-sblue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-sblue-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">Software & AI Lab</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">High-performance computing infrastructure with access to AI/ML platforms, cloud environments, and development tools for building intelligent applications.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">AI / ML</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">Cloud Computing</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">IoT Platform</span>
+            </div>
+        </div>
+        <!-- Feature Card 4 -->
+        <div class="feature-card group bg-gradient-to-br from-syellow-pale to-white rounded-3xl p-7 border border-syellow/30 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-syellow rounded-2xl flex items-center justify-center mb-6 group-hover:bg-syellow-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">Expert Mentorship Network</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">Direct access to 50+ industry mentors, successful entrepreneurs, and domain experts who provide guidance, feedback, and industry connections.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">1-on-1 Sessions</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Review Panels</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Networking</span>
+            </div>
+        </div>
+        <!-- Feature Card 5 -->
+        <div class="feature-card group bg-gradient-to-br from-sblue-pale to-white rounded-3xl p-7 border border-sblue-mid/40 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-sblue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-sblue-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">Funding & Incubation</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">Structured pathway to grants, seed funding, and incubation programs through partnerships with DST, MSME, and private venture capital firms.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">DST Grants</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">Seed Funding</span>
+            <span class="bg-sblue/10 text-sblue text-xs px-3 py-1 rounded-full font-medium">VC Network</span>
+            </div>
+        </div>
+        <!-- Feature Card 6 -->
+        <div class="feature-card group bg-gradient-to-br from-syellow-pale to-white rounded-3xl p-7 border border-syellow/30 shadow-sm hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="w-14 h-14 bg-syellow rounded-2xl flex items-center justify-center mb-6 group-hover:bg-syellow-light transition-colors shadow-lg">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-sblue mb-3">IP Protection & Legal Support</h3>
+            <p class="text-gray-500 leading-relaxed text-sm">Guidance on intellectual property rights, patent filing, trademark registration, and legal frameworks for startups from certified IP attorneys.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Patent Filing</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Trademark</span>
+            <span class="bg-syellow/20 text-sblue-dark text-xs px-3 py-1 rounded-full font-medium">Legal Aid</span>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ BENEFITS SECTION ============================================================ -->
+    <section id="benefits" class="py-20 lg:py-28" style="background: linear-gradient(180deg, #002855 0%, #003E7E 100%)">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+        <div class="inline-block bg-syellow/20 text-syellow text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow border border-syellow/30">WHY JOIN US</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Benefits That Set<br/>You Apart</h2>
+        <p class="text-blue-200 max-w-2xl mx-auto text-base lg:text-lg">Joining the AICTE Idea Lab opens doors that traditional academic programs simply cannot offer.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Benefit 1 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Accelerated Career Growth</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Graduates from our Idea Lab command significantly higher starting salaries and leadership roles. 90% of participants report faster career progression than peers.</p>
+        </div>
+        <!-- Benefit 2 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Global Exposure & Competitions</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Represent SECE at national hackathons, Smart India Hackathon, and international innovation competitions with full institutional backing and funding.</p>
+        </div>
+        <!-- Benefit 3 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Recognized Certifications</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Earn AICTE-recognized certificates in innovation management, entrepreneurship, and design thinking that enhance your professional portfolio.</p>
+        </div>
+        <!-- Benefit 4 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Lifetime Alumni Network</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Join a growing community of 1,000+ Idea Lab alumni across industries worldwide. Leverage this network for jobs, collaborations, co-founders, and investors.</p>
+        </div>
+        <!-- Benefit 5 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Startup Seed Funding Access</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Outstanding projects receive direct financial support through our innovation grants, with the top teams eligible for seed funding up to ₹5 lakhs to launch their ventures.</p>
+        </div>
+        <!-- Benefit 6 -->
+        <div class="benefit-card group bg-white/10 backdrop-blur-sm rounded-3xl p-7 border border-white/10 hover:bg-white/15 transition-all duration-300 cursor-default">
+            <div class="benefit-icon w-16 h-16 bg-syellow rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300">
+            <svg class="w-8 h-8 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Hands-On Learning Culture</h3>
+            <p class="text-blue-200 text-sm leading-relaxed">Move beyond textbook learning. Every program in the Idea Lab is built around real challenges, real tools, and real stakeholders — giving you industry-grade experience before graduation.</p>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ PROCESS SECTION ============================================================ -->
+    <section id="process" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+        <div class="inline-block bg-sblue-pale text-sblue text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">YOUR JOURNEY</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue mb-4">The Innovation<br/>Pathway</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base lg:text-lg">A structured, step-by-step journey from your first idea to a market-ready product or company.</p>
+        </div>
+
+        <!-- Timeline-style process -->
+        <div class="relative">
+        <!-- Center line (desktop) -->
+        <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sblue via-syellow to-sblue -translate-x-0.5"></div>
+
+        <div class="space-y-12 lg:space-y-16">
+            <!-- Step 1 - Left -->
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-0">
+            <div class="lg:w-1/2 lg:pr-16 w-full">
+                <div class="bg-gradient-to-br from-sblue-pale to-white rounded-3xl p-7 border border-sblue-mid/40 shadow-md hover:shadow-lg transition-all">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-sblue rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <div>
+                    <p class="text-sblue text-xs font-bold section-eyebrow">PHASE 01</p>
+                    <h3 class="text-xl font-bold text-sblue">Ideation & Discovery</h3>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Submit your application with your problem statement. Attend orientation sessions, brainstorming workshops, and meet fellow innovators to refine your initial concept.</p>
+                <div class="mt-4 flex gap-2 flex-wrap">
+                    <span class="text-xs bg-sblue/10 text-sblue px-3 py-1 rounded-full">4 Weeks</span>
+                    <span class="text-xs bg-sblue/10 text-sblue px-3 py-1 rounded-full">Workshops</span>
+                </div>
+                </div>
+            </div>
+            <!-- Center circle (desktop) -->
+            <div class="hidden lg:flex w-12 h-12 bg-sblue rounded-full border-4 border-white shadow-xl items-center justify-center text-white font-bold z-10 flex-shrink-0">1</div>
+            <div class="lg:w-1/2 hidden lg:block"></div>
+            </div>
+
+            <!-- Step 2 - Right -->
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-0">
+            <div class="lg:w-1/2 hidden lg:block"></div>
+            <div class="hidden lg:flex w-12 h-12 bg-syellow rounded-full border-4 border-white shadow-xl items-center justify-center text-sblue font-bold z-10 flex-shrink-0">2</div>
+            <div class="lg:w-1/2 lg:pl-16 w-full">
+                <div class="bg-gradient-to-br from-syellow-pale to-white rounded-3xl p-7 border border-syellow/30 shadow-md hover:shadow-lg transition-all">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-syellow rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+                    <svg class="w-6 h-6 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                    </div>
+                    <div>
+                    <p class="text-syellow-dark text-xs font-bold section-eyebrow">PHASE 02</p>
+                    <h3 class="text-xl font-bold text-sblue">Validation & Research</h3>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Conduct user research, competitive analysis, and market validation. Work with mentors to stress-test your assumptions and identify the true problem worth solving.</p>
+                <div class="mt-4 flex gap-2 flex-wrap">
+                    <span class="text-xs bg-syellow/20 text-sblue-dark px-3 py-1 rounded-full">6 Weeks</span>
+                    <span class="text-xs bg-syellow/20 text-sblue-dark px-3 py-1 rounded-full">User Research</span>
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Step 3 - Left -->
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-0">
+            <div class="lg:w-1/2 lg:pr-16 w-full">
+                <div class="bg-gradient-to-br from-sblue-pale to-white rounded-3xl p-7 border border-sblue-mid/40 shadow-md hover:shadow-lg transition-all">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-sblue rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                    <p class="text-sblue text-xs font-bold section-eyebrow">PHASE 03</p>
+                    <h3 class="text-xl font-bold text-sblue">Prototyping & Building</h3>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Use the full suite of lab equipment to build your minimum viable product. Rapid iteration cycles guided by weekly demo sessions and mentor feedback loops.</p>
+                <div class="mt-4 flex gap-2 flex-wrap">
+                    <span class="text-xs bg-sblue/10 text-sblue px-3 py-1 rounded-full">8 Weeks</span>
+                    <span class="text-xs bg-sblue/10 text-sblue px-3 py-1 rounded-full">MVP Development</span>
+                </div>
+                </div>
+            </div>
+            <div class="hidden lg:flex w-12 h-12 bg-sblue rounded-full border-4 border-white shadow-xl items-center justify-center text-white font-bold z-10 flex-shrink-0">3</div>
+            <div class="lg:w-1/2 hidden lg:block"></div>
+            </div>
+
+            <!-- Step 4 - Right -->
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-0">
+            <div class="lg:w-1/2 hidden lg:block"></div>
+            <div class="hidden lg:flex w-12 h-12 bg-syellow rounded-full border-4 border-white shadow-xl items-center justify-center text-sblue font-bold z-10 flex-shrink-0">4</div>
+            <div class="lg:w-1/2 lg:pl-16 w-full">
+                <div class="bg-gradient-to-br from-syellow-pale to-white rounded-3xl p-7 border border-syellow/30 shadow-md hover:shadow-lg transition-all">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-syellow rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+                    <svg class="w-6 h-6 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+                    </div>
+                    <div>
+                    <p class="text-syellow-dark text-xs font-bold section-eyebrow">PHASE 04</p>
+                    <h3 class="text-xl font-bold text-sblue">Demo Day & Launch</h3>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Present your solution to a panel of investors, industry experts, and faculty at our flagship Demo Day. The best projects receive funding, incubation, and media coverage.</p>
+                <div class="mt-4 flex gap-2 flex-wrap">
+                    <span class="text-xs bg-syellow/20 text-sblue-dark px-3 py-1 rounded-full">Final Week</span>
+                    <span class="text-xs bg-syellow/20 text-sblue-dark px-3 py-1 rounded-full">Investor Pitching</span>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ USE CASES SECTION ============================================================ -->
+    <section id="usecases" class="py-20 lg:py-28" style="background: linear-gradient(135deg, #F8FAFF 0%, #FFFDF0 100%)">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+        <div class="inline-block bg-sblue text-white text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">DOMAINS WE SOLVE</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue mb-4">Innovation Across<br/>Every Sector</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base lg:text-lg">Our students tackle problems across diverse domains, creating solutions that make a real difference in society and industry.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-6">
+        <!-- UC 1 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Healthcare</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">AI diagnostics, telemedicine, medical devices, and patient monitoring systems.</p>
+        </div>
+        <!-- UC 2 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Smart Cities</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Urban mobility, waste management, smart infrastructure, and civic technology.</p>
+        </div>
+        <!-- UC 3 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Education Tech</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Adaptive learning platforms, AR/VR classrooms, and skill assessment tools.</p>
+        </div>
+        <!-- UC 4 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Environment</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Clean energy, waste reduction, water purification, and climate tech solutions.</p>
+        </div>
+        <!-- UC 5 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">FinTech</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Digital payments, financial inclusion, blockchain, and AI-powered financial services.</p>
+        </div>
+        <!-- UC 6 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Agriculture</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Precision farming, crop monitoring, supply chain optimization, and agri-drones.</p>
+        </div>
+        <!-- UC 7 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Industry 4.0</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">IIoT, robotics, automation, digital twins, and predictive maintenance solutions.</p>
+        </div>
+        <!-- UC 8 -->
+        <div class="usecase-card group bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-default">
+            <div class="uc-icon w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+            <svg class="w-7 h-7 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h3 class="text-sblue font-bold text-base mb-2">Social Impact</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Assistive technologies, community upliftment, and solutions for the underserved.</p>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ TESTIMONIALS SECTION ============================================================ -->
+    <section id="testimonials" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+        <div class="inline-block bg-syellow text-sblue-dark text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">SUCCESS STORIES</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue mb-4">Voices of<br/>Our Innovators</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base lg:text-lg">Real stories from students who transformed their ideas into impact through the AICTE Idea Lab at SECE.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card rounded-3xl p-7 border border-sblue-mid/30 shadow-md hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center gap-1 mb-5">
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm mb-6 italic">"The Idea Lab gave me more than just tools — it gave me the confidence to think like an entrepreneur. Our healthcare startup won the Smart India Hackathon and secured ₹10 lakh in seed funding within 6 months."</p>
+            <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+            <div class="w-11 h-11 rounded-full bg-sblue flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AK</div>
+            <div>
+                <p class="font-bold text-sblue text-sm">Aravind Kumar</p>
+                <p class="text-gray-400 text-xs">B.E. CSE (AI&ML), 2024 Batch</p>
+            </div>
+            <div class="ml-auto bg-sblue-pale text-sblue text-xs px-2 py-1 rounded-lg font-medium">SIH Winner</div>
+            </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card rounded-3xl p-7 border border-syellow/40 shadow-md hover:shadow-xl transition-all duration-300" style="background: linear-gradient(135deg, #FFF8E1 0%, #fff 100%)">
+            <div class="flex items-center gap-1 mb-5">
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm mb-6 italic">"I came in with just a sketch on paper. The mentors helped me build a working agri-IoT prototype that's now deployed in 5 villages near Coimbatore. The Idea Lab's support system is unmatched."</p>
+            <div class="flex items-center gap-3 pt-4 border-t border-yellow-100">
+            <div class="w-11 h-11 rounded-full bg-syellow flex items-center justify-center text-sblue font-bold text-sm flex-shrink-0">PS</div>
+            <div>
+                <p class="font-bold text-sblue text-sm">Priya Sundaram</p>
+                <p class="text-gray-400 text-xs">B.E. ECE, 2023 Batch</p>
+            </div>
+            <div class="ml-auto bg-syellow/20 text-sblue-dark text-xs px-2 py-1 rounded-lg font-medium">Founder</div>
+            </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card rounded-3xl p-7 border border-sblue-mid/30 shadow-md hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center gap-1 mb-5">
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-syellow fill-syellow" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm mb-6 italic">"The IP support team helped us file two patents before graduation. That credential alone opened doors to top MNC interviews. The Idea Lab is not optional — it's essential for every engineering student."</p>
+            <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+            <div class="w-11 h-11 rounded-full bg-sblue flex items-center justify-center text-white font-bold text-sm flex-shrink-0">MR</div>
+            <div>
+                <p class="font-bold text-sblue text-sm">Mohammed Rafi</p>
+                <p class="text-gray-400 text-xs">B.E. Mech, 2024 Batch</p>
+            </div>
+            <div class="ml-auto bg-sblue-pale text-sblue text-xs px-2 py-1 rounded-lg font-medium">2 Patents</div>
+            </div>
+        </div>
+        </div>
+        <!-- Featured achievement banner -->
+        <div class="mt-12 bg-gradient-to-r from-sblue to-sblue-light rounded-3xl p-8 lg:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="text-white text-center sm:text-left">
+            <p class="text-blue-200 text-sm font-medium mb-1">FEATURED ACHIEVEMENT</p>
+            <h3 class="text-2xl lg:text-3xl font-bold">🏆 Smart India Hackathon Champions 2024</h3>
+            <p class="text-blue-200 mt-2 max-w-lg">Team AgroVision from SECE Idea Lab won Grand Prize solving precision farming challenges for rural Tamil Nadu farmers.</p>
+        </div>
+        <div class="flex-shrink-0">
+            <div class="bg-syellow text-sblue-dark font-bold px-8 py-4 rounded-2xl text-center shadow-lg">
+            <div class="text-3xl font-black">₹1L</div>
+            <div class="text-sm">Prize Money Won</div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ FAQ SECTION ============================================================ -->
+    <section id="faq" class="py-20 lg:py-28" style="background: linear-gradient(135deg, #F0F6FF 0%, #FFFDF0 100%)">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <!-- Left: heading -->
+        <div class="lg:sticky lg:top-28">
+            <div class="inline-block bg-sblue text-white text-xs font-bold px-4 py-2 rounded-full mb-5 section-eyebrow">FREQUENTLY ASKED</div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sblue mb-6">Got<br/>Questions?</h2>
+            <p class="text-gray-500 leading-relaxed mb-8">We've compiled the most common questions from prospective students. If your question isn't here, reach out to us directly.</p>
+            <a href="#contact" class="inline-flex items-center gap-2 bg-sblue text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-sblue-light transition-colors shadow-md">
+            Ask Us Anything
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <!-- Quick stats -->
+            <div class="mt-10 grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-sblue-mid/20">
+                <div class="text-2xl font-black text-sblue">2x</div>
+                <div class="text-gray-500 text-xs mt-1">Annual intake cohorts</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-sblue-mid/20">
+                <div class="text-2xl font-black text-sblue">Free</div>
+                <div class="text-gray-500 text-xs mt-1">For enrolled SECE students</div>
+            </div>
+            </div>
+        </div>
+        <!-- Right: FAQ Items -->
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">Who can join the AICTE Idea Lab?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Any student currently enrolled at Sri Eshwar College of Engineering is eligible to apply. We welcome students from all engineering branches — CSE, ECE, Mech, EEE, IT, and more. First-year to final-year students can all participate; we even have special programs tailored for each year of study.</p>
+            </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">Is there any fee to access the Idea Lab facilities?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">The AICTE Idea Lab is completely free for all enrolled SECE students. All equipment, mentorship sessions, workshops, and software tools are provided at no cost. For specific resource-intensive projects, minimal material costs may apply, but we offer grants and reimbursements for approved projects.</p>
+            </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">How long does an innovation program last?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Programs vary in duration. Short workshops run for 1–3 days; design thinking bootcamps are 1–2 weeks; our flagship Innovation Cohort is a 6-month intensive program with structured phases. Students can also use lab facilities on an ongoing basis for self-directed projects throughout their academic tenure.</p>
+            </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">Can I work on projects outside my engineering discipline?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Absolutely — and we strongly encourage it! Some of our best projects came from cross-disciplinary collaboration. A student from CSE can team up with someone from Mechanical Engineering and ECE to build a comprehensive solution. We facilitate team formation across departments through our annual Idea Lab mixer events.</p>
+            </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">How does funding or incubation support work?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Projects that successfully complete our cohort program are evaluated by a panel of investors and experts at Demo Day. Top projects receive direct institutional grants up to ₹5 lakhs. Additionally, we help teams apply for government schemes (DST, MSME, Startup India), and we connect promising ventures with our network of angel investors and VCs for further funding.</p>
+            </div>
+            </div>
+            <!-- FAQ 6 -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                <span class="font-semibold text-sblue text-base pr-4">Will participation count as academic credit?</span>
+                <div class="faq-icon w-8 h-8 bg-sblue-pale rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Yes! In alignment with the AICTE and NEP 2020 framework, select Idea Lab activities, programs, and workshops are mapped to academic electives and co-curricular credits. Students completing the full Innovation Cohort receive an AICTE-endorsed certificate that counts toward experiential learning credits. Speak with your department advisor for the latest credit mapping details.</p>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ CONTACT / CTA SECTION ============================================================ -->
+    <section id="contact" class="py-20 lg:py-28 hero-bg relative overflow-hidden">
+    <!-- Decorative background -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-syellow/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-sblue-light/20 rounded-full blur-3xl"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid2)"/></svg>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <!-- Left: CTA -->
+        <div class="text-white">
+            <div class="inline-block bg-syellow/20 border border-syellow/40 text-syellow text-xs font-bold px-4 py-2 rounded-full mb-6 section-eyebrow">JOIN THE INNOVATION MOVEMENT</div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Ready to Build<br/>the Future?</h2>
+            <p class="text-blue-100 text-base lg:text-lg leading-relaxed mb-8 max-w-lg">Applications for the next cohort are open. Don't miss your chance to be part of SECE's most transformative program. Limited seats available.</p>
+            <div class="space-y-4 mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-syellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-syellow" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-blue-100">Next cohort begins July 2025 — Apply before June 30</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-syellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-syellow" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-blue-100">Only 60 seats in the flagship Innovation Cohort</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-syellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-syellow" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <span class="text-blue-100">All SECE students welcome — free of cost</span>
+            </div>
+            </div>
+            <!-- Contact info -->
+            <div class="flex flex-col sm:flex-row gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                <p class="text-blue-200 text-xs">Email</p>
+                <p class="text-white font-medium text-sm">idealab@sece.ac.in</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-syellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                <p class="text-blue-200 text-xs">Phone</p>
+                <p class="text-white font-medium text-sm">0422-2666 555</p>
+                </div>
+            </div>
+            </div>
+        </div>
+        <!-- Right: Form -->
+        <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-2xl">
+            <h3 class="text-2xl font-bold text-sblue mb-2">Apply Now</h3>
+            <p class="text-gray-500 text-sm mb-7">Fill in your details and we'll contact you with the next steps.</p>
+            <div class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">First Name</label>
+                <input type="text" placeholder="Aravind" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all">
+                </div>
+                <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">Last Name</label>
+                <input type="text" placeholder="Kumar" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all">
+                </div>
+            </div>
+            <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">College Email</label>
+                <input type="email" placeholder="yourname@sece.ac.in" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">Department</label>
+                <select class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all text-gray-600">
+                    <option>Select Dept.</option>
+                    <option>CSE</option>
+                    <option>ECE</option>
+                    <option>MECH</option>
+                    <option>EEE</option>
+                    <option>IT</option>
+                    <option>AI&DS</option>
+                    <option>AI&ML</option>
+                    <option>Other</option>
+                </select>
+                </div>
+                <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">Year of Study</label>
+                <select class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all text-gray-600">
+                    <option>Select Year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-gray-600 text-xs font-semibold mb-2 uppercase tracking-wide">Your Idea / Interest Area</label>
+                <textarea rows="3" placeholder="Briefly describe your innovation idea or the domain you're interested in..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sblue focus:ring-2 focus:ring-sblue/10 transition-all resize-none"></textarea>
+            </div>
+            <button type="button" onclick="handleSubmit(this)" class="w-full bg-sblue text-white py-4 rounded-xl font-bold text-base hover:bg-sblue-light transition-all shadow-lg hover:shadow-sblue/25 hover:-translate-y-0.5">
+                Submit Application →
+            </button>
+            <p class="text-gray-400 text-xs text-center">We'll review your application and reach out within 48 hours.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- ============================================================ FOOTER ============================================================ -->
+    <footer class="bg-sblue-dark text-white py-12 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+            <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-syellow flex items-center justify-center shadow-md">
+                <svg class="w-5 h-5 text-sblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div>
+                <p class="font-bold text-base">AICTE Idea Lab</p>
+                <p class="text-blue-300 text-xs">Sri Eshwar College of Engineering</p>
+            </div>
+            </div>
+            <p class="text-blue-300 text-sm leading-relaxed max-w-xs mb-5">Cultivating the next generation of innovators and entrepreneurs through hands-on learning, world-class infrastructure, and expert mentorship.</p>
+            <div class="flex gap-3">
+            <a href="https://sece.ac.in" target="_blank" rel="noopener" class="bg-white/10 hover:bg-syellow hover:text-sblue text-white w-9 h-9 rounded-lg flex items-center justify-center transition-colors text-xs font-bold">W</a>
+            <a href="#" class="bg-white/10 hover:bg-syellow hover:text-sblue text-white w-9 h-9 rounded-lg flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="bg-white/10 hover:bg-syellow hover:text-sblue text-white w-9 h-9 rounded-lg flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/srieshwarcollegeofengineering/" target="_blank" rel="noopener" class="bg-white/10 hover:bg-syellow hover:text-sblue text-white w-9 h-9 rounded-lg flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            </div>
+        </div>
+        <!-- Quick Links -->
+        <div>
+            <h4 class="font-bold text-base mb-5">Quick Links</h4>
+            <ul class="space-y-3">
+            <li><a href="#about" class="text-blue-300 hover:text-syellow text-sm transition-colors">About Idea Lab</a></li>
+            <li><a href="#features" class="text-blue-300 hover:text-syellow text-sm transition-colors">Features & Facilities</a></li>
+            <li><a href="#benefits" class="text-blue-300 hover:text-syellow text-sm transition-colors">Student Benefits</a></li>
+            <li><a href="#process" class="text-blue-300 hover:text-syellow text-sm transition-colors">Innovation Process</a></li>
+            <li><a href="#usecases" class="text-blue-300 hover:text-syellow text-sm transition-colors">Innovation Domains</a></li>
+            <li><a href="#contact" class="text-blue-300 hover:text-syellow text-sm transition-colors">Apply Now</a></li>
+            </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+            <h4 class="font-bold text-base mb-5">Contact Us</h4>
+            <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+                <svg class="w-4 h-4 text-syellow mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span class="text-blue-300 text-sm">Kinathukaduvu, Coimbatore - 641 202, Tamil Nadu</span>
+            </li>
+            <li class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-syellow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <a href="tel:04222666555" class="text-blue-300 hover:text-syellow text-sm transition-colors">0422-2666 555</a>
+            </li>
+            <li class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-syellow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <a href="mailto:idealab@sece.ac.in" class="text-blue-300 hover:text-syellow text-sm transition-colors">idealab@sece.ac.in</a>
+            </li>
+            <li class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-syellow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                <a href="https://sece.ac.in" target="_blank" rel="noopener" class="text-blue-300 hover:text-syellow text-sm transition-colors">sece.ac.in</a>
+            </li>
+            </ul>
+        </div>
+        </div>
+        <!-- Bottom bar -->
+        <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-blue-300 text-sm">© 2025 Sri Eshwar College of Engineering. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-green-400 rounded-full pulse-slow inline-block"></span>
+            <span class="text-blue-300 text-sm">AICTE Idea Lab — Idea to Impact</span>
+        </div>
+        </div>
+    </div>
+    </footer>
+
+    <!-- ============================================================ SCRIPTS ============================================================ -->
+    <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+        } else {
+        navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        });
+    });
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = answer.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+        // Open clicked if was closed
+        if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('rotated');
+        }
+    }
+
+    // Form submit handler
+    function handleSubmit(btn) {
+        btn.textContent = '✓ Application Submitted!';
+        btn.classList.remove('bg-sblue', 'hover:bg-sblue-light');
+        btn.classList.add('bg-green-600');
+        btn.disabled = true;
+        setTimeout(() => {
+        btn.textContent = 'Submit Application →';
+        btn.classList.add('bg-sblue', 'hover:bg-sblue-light');
+        btn.classList.remove('bg-green-600');
+        btn.disabled = false;
+        }, 3000);
+    }
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const navHeight = document.getElementById('navbar').offsetHeight;
+            const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        }
+        });
+    });
+    </script>
+    </body>
+</html>
